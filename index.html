@@ -1,0 +1,663 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Gunung Berapi Kelas XI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar for left content panel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(249, 115, 22, 0.4);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(249, 115, 22, 0.6);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Top Header Navigation Bar -->
+    <header class="bg-slate-900/90 border-b border-slate-800/80 px-6 py-3 sticky top-0 z-50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
+                    <i class="fa-solid fa-mountain-sun text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base font-bold tracking-tight bg-gradient-to-r from-orange-400 via-amber-300 to-yellow-200 bg-clip-text text-transparent">GEOLITERASI: GUNUNG BERAPI</h1>
+                    <p class="text-xs text-slate-400">Bahasa Indonesia Terintegrasi Mitigasi Bencana • Kelas XI SMA Fase F</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <div class="text-right hidden md:block">
+                    <p class="text-slate-300 font-medium">Penyusun: <span class="text-orange-400 font-semibold">Ira Riswana, S.Pd.</span></p>
+                    <p class="text-slate-500">SMA Negeri 03 Bombana</p>
+                </div>
+                <div class="h-8 w-[1px] bg-slate-800 hidden md:block"></div>
+                <span class="bg-orange-500/10 text-orange-400 border border-orange-500/20 px-3 py-1.5 rounded-full font-medium">Materi & Simulasi 3D</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace (Aspect Ratio 16:9 Optimized Layout) -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 py-4 flex items-center justify-center">
+        <!-- 16:9 Container Wrapper -->
+        <div class="w-full bg-slate-950 rounded-2xl border border-slate-800/80 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 lg:h-[620px]">
+            
+            <!-- LEFT HALF: Learning Interactive Interface -->
+            <div class="flex flex-col h-full bg-slate-900/50 border-r border-slate-800/80 overflow-hidden">
+                <!-- Navigation Tabs inside Left Panel -->
+                <nav class="flex border-b border-slate-800 bg-slate-950/80 p-1 gap-1">
+                    <button onclick="switchTab('beranda')" id="tab-beranda" class="tab-btn flex-1 py-3 px-2 text-xs font-semibold rounded-lg transition-all duration-300 text-orange-400 bg-slate-900 border-b-2 border-orange-500">
+                        <i class="fa-solid fa-house mr-1"></i> Beranda
+                    </button>
+                    <button onclick="switchTab('tujuan')" id="tab-tujuan" class="tab-btn flex-1 py-3 px-2 text-xs font-semibold rounded-lg transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-900/50">
+                        <i class="fa-solid fa-bullseye mr-1"></i> Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="tab-materi" class="tab-btn flex-1 py-3 px-2 text-xs font-semibold rounded-lg transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-900/50">
+                        <i class="fa-solid fa-book-open mr-1"></i> Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="tab-btn flex-1 py-3 px-2 text-xs font-semibold rounded-lg transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-900/50">
+                        <i class="fa-solid fa-square-poll-horizontal mr-1"></i> Evaluasi
+                    </button>
+                </nav>
+
+                <!-- Scrollable Content Frame -->
+                <div class="flex-grow p-5 overflow-y-auto custom-scrollbar">
+                    
+                    <!-- PAGE 1: BERANDA -->
+                    <div id="content-beranda" class="tab-content space-y-4">
+                        <div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-orange-600/20 to-red-600/10 border border-orange-500/20 p-5">
+                            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-orange-600/10 rounded-full blur-3xl"></div>
+                            <span class="text-xs font-bold text-orange-400 uppercase tracking-wider bg-orange-400/10 px-2 py-1 rounded-md">Modul Interaktif</span>
+                            <h2 class="text-2xl font-extrabold text-white mt-2 mb-1">Membaca Fenomena Alam: Vulkanologi Indonesia</h2>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Selamat datang di aplikasi geoliterasi interaktif. Media ini dirancang khusus untuk membantu siswa Kelas XI menguasai deskripsi eksplanasi ilmiah gunung berapi, memadukan kemampuan literasi Bahasa Indonesia dengan pemahaman spasial sains kebumian.
+                            </p>
+                        </div>
+
+                        <!-- Author Card -->
+                        <div class="bg-slate-950/60 rounded-xl p-4 border border-slate-800">
+                            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Tim Penyusun & Instansi</h3>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center border border-slate-700 text-orange-400">
+                                    <i class="fa-solid fa-user-tie text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-white">Ira Riswana, S.Pd.</h4>
+                                    <p class="text-xs text-slate-400">Guru Bahasa Indonesia • SMA Negeri 03 Bombana</p>
+                                    <p class="text-[10px] text-slate-500 mt-0.5">Kabupaten Bombana, Sulawesi Tenggara</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instructions -->
+                        <div class="bg-slate-900/80 rounded-xl p-4 border border-slate-800/80 space-y-2">
+                            <h4 class="text-xs font-semibold text-orange-400 uppercase tracking-wide"><i class="fa-solid fa-lightbulb mr-1"></i> Petunjuk Belajar</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                                <li>Gunakan panel navigasi di atas untuk membaca Tujuan, Materi, dan mengikuti Evaluasi.</li>
+                                <li>Interaksikan model **3D Gunung Berapi** di sebelah kanan menggunakan klik-tarik mouse untuk memutar, atau cubit layar untuk zoom (AR-Ready).</li>
+                                <li>Gunakan fitur evaluasi di akhir pembelajaran untuk menguji pemahaman teks eksplanasi ilmiah Anda.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 2: TUJUAN PEMBELAJARAN -->
+                    <div id="content-tujuan" class="tab-content hidden space-y-4">
+                        <div class="border-l-4 border-orange-500 bg-orange-950/20 p-4 rounded-r-xl">
+                            <h3 class="text-xs font-bold text-orange-400 uppercase tracking-wider">Capaian Pembelajaran (CP)</h3>
+                            <p class="text-sm text-slate-200 font-medium mt-1">Fase F - Kelas XI SMA</p>
+                            <p class="text-xs text-slate-400 mt-1">Siswa mampu menganalisis informasi, merekonstruksi struktur teks eksplanasi, serta menyusun paparan ilmiah yang akurat mengenai fenomena alam tektonik dan vulkanologi Indonesia.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-orange-500"></span> Indikator Capaian Pembelajaran
+                            </h4>
+                            <div class="grid grid-cols-1 gap-2.5">
+                                <div class="bg-slate-950/50 p-3 rounded-lg border border-slate-800 flex gap-3">
+                                    <div class="text-orange-400 mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="text-xs text-slate-300">
+                                        <strong class="text-white block mb-0.5">Identifikasi Fakta Tektonik</strong>
+                                        Siswa mampu menjelaskan sebab-sebab vulkanisme di Indonesia secara runtut berdasarkan kausalitas geologis.
+                                    </div>
+                                </div>
+                                <div class="bg-slate-950/50 p-3 rounded-lg border border-slate-800 flex gap-3">
+                                    <div class="text-orange-400 mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="text-xs text-slate-300">
+                                        <strong class="text-white block mb-0.5">Klasifikasi Tipe Erupsi</strong>
+                                        Siswa dapat membedakan tipe erupsi gunung berapi berdasarkan model visual 3D interaktif secara presisi.
+                                    </div>
+                                </div>
+                                <div class="bg-slate-950/50 p-3 rounded-lg border border-slate-800 flex gap-3">
+                                    <div class="text-orange-400 mt-0.5"><i class="fa-solid fa-circle-check"></i></div>
+                                    <div class="text-xs text-slate-300">
+                                        <strong class="text-white block mb-0.5">Integrasi Mitigasi & Literasi</strong>
+                                        Siswa mampu memformulasikan instruksi evakuasi bencana (teks prosedur/instruksional) yang efektif berdasarkan risiko bencana vulkanik setempat.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 3: URAIAN MATERI -->
+                    <div id="content-materi" class="tab-content hidden space-y-4">
+                        <div class="flex gap-2 border-b border-slate-800 pb-2 mb-3">
+                            <button onclick="switchMateriSub('def')" id="sub-btn-def" class="materi-sub-btn px-3 py-1 bg-orange-500/20 text-orange-400 rounded-full text-xs font-semibold transition-all">Definisi</button>
+                            <button onclick="switchMateriSub('tipe')" id="sub-btn-tipe" class="materi-sub-btn px-3 py-1 bg-slate-850 text-slate-400 rounded-full text-xs font-semibold transition-all">Tipe Gunung</button>
+                            <button onclick="switchMateriSub('mitigasi')" id="sub-btn-mitigasi" class="materi-sub-btn px-3 py-1 bg-slate-850 text-slate-400 rounded-full text-xs font-semibold transition-all">Mitigasi Bencana</button>
+                        </div>
+
+                        <!-- Sub-Materi 1: Definisi -->
+                        <div id="materi-def" class="materi-sub-content space-y-3">
+                            <h3 class="text-base font-bold text-white">Apa itu Gunung Berapi?</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Gunung berapi adalah lubang kepundan atau rekahan dalam kerak bumi tempat keluarnya cairan magma atau gas atau bahan berkekuatan lainnya ke permukaan bumi. Daerah lereng gunung yang menimbun material kemudian membentuk bukit atau gunung tinggi.
+                            </p>
+                            <div class="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-1">
+                                <h4 class="text-xs font-bold text-orange-400">Proses Pembentukan:</h4>
+                                <p class="text-[11px] text-slate-400 leading-relaxed">
+                                    Sebagian besar gunung api terbentuk di sepanjang batas lempeng tektonik utama bumi. Indonesia terletak di zona pertemuan tiga lempeng tektonik aktif dunia: Lempeng Eurasia, Lempeng Indo-Australia, dan Lempeng Pasifik yang memicu terbentuknya jalur pegunungan aktif (Cincin Api Pasifik).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 2: Tipe Gunung -->
+                        <div id="materi-tipe" class="materi-sub-content hidden space-y-3">
+                            <h3 class="text-base font-bold text-white">Klasifikasi Bentuk Gunung Berapi</h3>
+                            <div class="grid grid-cols-1 gap-2 text-xs">
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
+                                    <span class="font-bold text-orange-400">1. Strato (Kerucut)</span>
+                                    <p class="text-slate-400 text-[11px] mt-0.5">Berbentuk kerucut simetris dengan lapisan lava dan abu yang berselingan. Tipe paling dominan di Indonesia (contoh: Gunung Merapi, Gunung Semeru).</p>
+                                </div>
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
+                                    <span class="font-bold text-orange-400">2. Maar (Danau Kawah)</span>
+                                    <p class="text-slate-400 text-[11px] mt-0.5">Terbentuk dari letusan eksklusif gas yang dahsyat menghasilkan lubang kawah besar yang seringkali terisi air hujan (contoh: Danau Ranau).</p>
+                                </div>
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
+                                    <span class="font-bold text-orange-400">3. Perisai (Tameng)</span>
+                                    <p class="text-slate-400 text-[11px] mt-0.5">Sangat landai karena terbentuk oleh aliran lava yang sangat encer bertekanan rendah (contoh: Gunung berapi di Hawaii).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 3: Mitigasi -->
+                        <div id="materi-mitigasi" class="materi-sub-content hidden space-y-3">
+                            <h3 class="text-base font-bold text-white">Manajemen & Mitigasi Bencana</h3>
+                            <p class="text-xs text-slate-300">
+                                Tingkat isyarat status gunung api di Indonesia terbagi menjadi empat level:
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-[11px]">
+                                <div class="p-2 bg-emerald-950/30 border border-emerald-800/40 rounded text-emerald-400">
+                                    <span class="font-bold block text-xs">Level I (Normal)</span>
+                                    Aktivitas magma dasar, tidak ada ancaman letusan dalam waktu dekat.
+                                </div>
+                                <div class="p-2 bg-yellow-950/30 border border-yellow-800/40 rounded text-yellow-400">
+                                    <span class="font-bold block text-xs">Level II (Waspada)</span>
+                                    Peningkatan aktivitas seismik dan perubahan visual di kawah.
+                                </div>
+                                <div class="p-2 bg-orange-950/30 border border-orange-800/40 rounded text-orange-400">
+                                    <span class="font-bold block text-xs">Level III (Siaga)</span>
+                                    Peningkatan seismic intensif, letusan sekunder diantisipasi segera.
+                                </div>
+                                <div class="p-2 bg-red-950/30 border border-red-800/40 rounded text-red-400">
+                                    <span class="font-bold block text-xs">Level IV (Awas)</span>
+                                    Letusan utama atau awan abu panas segera terjadi atau sedang berlangsung.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 4: EVALUASI KUIS INTERAKTIF -->
+                    <div id="content-evaluasi" class="tab-content hidden space-y-4">
+                        <!-- Quiz Intro Screen -->
+                        <div id="quiz-intro" class="space-y-4">
+                            <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-center">
+                                <i class="fa-solid fa-graduation-cap text-4xl text-orange-500 mb-2"></i>
+                                <h3 class="text-lg font-bold text-white">Evaluasi Pembelajaran Mandiri</h3>
+                                <p class="text-xs text-slate-400 mt-1 max-w-sm mx-auto">Uji kemampuan literasi mitigasi dan struktur vulkanologi Anda melalui 10 soal pilihan ganda.</p>
+                                <div class="flex items-center justify-center gap-6 my-4 text-xs text-slate-300">
+                                    <span><i class="fa-solid fa-list-ol text-orange-400 mr-1.5"></i> 10 Pertanyaan</span>
+                                    <span><i class="fa-solid fa-clock text-orange-400 mr-1.5"></i> Mandiri</span>
+                                    <span><i class="fa-solid fa-star text-orange-400 mr-1.5"></i> KKM: 75</span>
+                                </div>
+                                <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-orange-600 to-amber-500 text-white rounded-xl text-xs font-bold hover:scale-105 active:scale-95 transition-all shadow-lg shadow-orange-500/20">
+                                    Mulai Evaluasi
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Main Interface -->
+                        <div id="quiz-player" class="hidden space-y-3">
+                            <div class="flex justify-between items-center text-xs text-slate-400 bg-slate-950 px-3 py-2 rounded-lg border border-slate-800">
+                                <span>Pertanyaan <strong class="text-orange-400" id="quiz-current-num">1</strong> dari <strong class="text-white">10</strong></span>
+                                <span id="quiz-timer" class="font-mono"><i class="fa-solid fa-stopwatch text-orange-500 mr-1"></i> Skor Saat Ini: <strong id="quiz-temp-score">0</strong></span>
+                            </div>
+
+                            <!-- Question Card -->
+                            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 min-h-[90px] flex items-center">
+                                <p class="text-xs sm:text-sm font-semibold text-slate-100 leading-relaxed" id="quiz-question-text">Loading question...</p>
+                            </div>
+
+                            <!-- Options Group (A, B, C, D, E) -->
+                            <div class="space-y-2" id="quiz-options-container">
+                                <!-- Option templates dynamic injection -->
+                            </div>
+
+                            <!-- Control actions -->
+                            <div class="flex justify-between items-center pt-2">
+                                <button id="btn-quiz-prev" onclick="prevQuestion()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition-all">
+                                    Sebelumnya
+                                </button>
+                                <button id="btn-quiz-next" onclick="nextQuestion()" class="px-5 py-2 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-xs font-semibold transition-all">
+                                    Pertanyaan Berikutnya <i class="fa-solid fa-chevron-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Result Screen -->
+                        <div id="quiz-result" class="hidden space-y-4">
+                            <div class="bg-slate-950 border border-slate-800 p-5 rounded-xl text-center space-y-3">
+                                <div class="inline-flex p-3 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-500 mb-1" id="result-badge-icon">
+                                    <i class="fa-solid fa-circle-check text-4xl"></i>
+                                </div>
+                                <h3 class="text-lg font-extrabold text-white" id="result-status-title">Luar Biasa!</h3>
+                                <p class="text-xs text-slate-400 max-w-sm mx-auto" id="result-message">Anda telah menyelesaikan seluruh rangkaian evaluasi geoliterasi gunung berapi dengan sangat baik.</p>
+                                
+                                <div class="grid grid-cols-2 gap-4 py-3 max-w-xs mx-auto">
+                                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                                        <span class="text-[10px] text-slate-500 block uppercase font-bold">Skor Akhir</span>
+                                        <span class="text-2xl font-extrabold text-orange-400" id="result-score">0</span>
+                                    </div>
+                                    <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                                        <span class="text-[10px] text-slate-500 block uppercase font-bold">Jawaban Benar</span>
+                                        <span class="text-2xl font-extrabold text-emerald-400" id="result-correct">0 / 10</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+                                    <button onclick="resetQuiz()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition-all">
+                                        Coba Lagi
+                                    </button>
+                                    <button onclick="switchTab('materi')" class="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white rounded-lg text-xs font-semibold transition-all">
+                                        Tinjau Kembali Materi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Left Panel Footer inside 16:9 box -->
+                <div class="bg-slate-950 border-t border-slate-800/80 px-4 py-3 text-center text-[10px] text-slate-500 flex justify-between items-center">
+                    <span>Mata Pelajaran Bahasa Indonesia Terpadu</span>
+                    <span>© SMAN 03 Bombana</span>
+                </div>
+            </div>
+
+            <!-- RIGHT HALF: FULL-HEIGHT 3D/AR EMBDEDDED EMBED FRAME -->
+            <div class="relative bg-slate-950 flex flex-col h-full min-h-[300px] lg:min-h-0">
+                <!-- Simulation Title Overlay Header -->
+                <div class="absolute top-3 left-3 z-10 bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-800 flex items-center gap-2 pointer-events-auto">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase text-slate-200 tracking-wider">3D/AR Media Essemblr Edu Interaktif</span>
+                </div>
+
+                <!-- Simulation Tools Helper Overlay -->
+                <div class="absolute bottom-3 right-3 z-10 bg-slate-950/80 backdrop-blur-md px-3 py-2 rounded-lg border border-slate-800 text-[10px] text-slate-400 flex flex-col gap-1 pointer-events-none">
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-arrows-to-eye text-orange-400"></i> Seret untuk memutar model 3D</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-maximize text-orange-400"></i> Klik ikon full screen di embed</span>
+                </div>
+
+                <!-- Embedded Assemblr Edu Iframe Container -->
+                <div class="w-full h-full flex-grow relative overflow-hidden bg-radial-gradient">
+                    <!-- The requested embedded iframe -->
+                    <iframe 
+                        src='https://viewer.assemblrworld.com/Embed/-e8r7Xn58jfdhc2e8fXT' 
+                        allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                        allowFullScreen
+                        class="w-full h-full border-none"
+                    ></iframe>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- App Bottom Information Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900/80 text-center py-4 px-6 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>Mockup Media Pembelajaran Interaktif Volcanology - Kurikulum Merdeka Fase F.</p>
+            <div class="flex gap-4">
+                <span class="hover:text-slate-300 transition-colors cursor-pointer"><i class="fa-solid fa-shield-halved mr-1"></i> Kebijakan Privasi</span>
+                <span class="hover:text-slate-300 transition-colors cursor-pointer"><i class="fa-solid fa-circle-info mr-1"></i> Bantuan & FAQ</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        // Page/Tab Navigation Switcher
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(el => el.classList.add('hidden'));
+
+            // Remove active classes from all tab buttons
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.classList.remove('text-orange-400', 'bg-slate-900', 'border-b-2', 'border-orange-500');
+                btn.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-900/50');
+            });
+
+            // Show current tab content
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+
+            // Add active class to clicked tab button
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-900/50');
+            activeBtn.classList.add('text-orange-400', 'bg-slate-900', 'border-b-2', 'border-orange-500');
+        }
+
+        // Sub-Materi Content Switcher (Within Materi Tab)
+        function switchMateriSub(subName) {
+            // Hide all sub contents
+            const subs = document.querySelectorAll('.materi-sub-content');
+            subs.forEach(el => el.classList.add('hidden'));
+
+            // Remove active classes from sub buttons
+            const subBtns = document.querySelectorAll('.materi-sub-btn');
+            subBtns.forEach(btn => {
+                btn.classList.remove('bg-orange-500/20', 'text-orange-400');
+                btn.classList.add('bg-slate-850', 'text-slate-400');
+            });
+
+            // Show active sub content
+            document.getElementById(`materi-${subName}`).classList.remove('hidden');
+
+            // Highlight active button
+            const activeSubBtn = document.getElementById(`sub-btn-${subName}`);
+            activeSubBtn.classList.remove('bg-slate-850', 'text-slate-400');
+            activeSubBtn.classList.add('bg-orange-500/20', 'text-orange-400');
+        }
+
+        // --- 10 QUIZ QUESTIONS DATASET ---
+        const quizData = [
+            {
+                question: "1. Apa yang dimaksud dengan magma yang mengalir keluar dari kepundan gunung api dan sampai ke permukaan bumi?",
+                options: [
+                    "A. Lahar Dingin",
+                    "B. Abu Vulkanik",
+                    "C. Lava",
+                    "D. Lapili",
+                    "E. Geiser"
+                ],
+                correct: 2 // Option C (0-indexed index 2)
+            },
+            {
+                question: "2. Sebagian besar gunung api aktif di pulau Jawa berbentuk kerucut yang tersusun atas perselingan lava dan abu vulkanik. Tipe gunung berapi ini dinamakan...",
+                options: [
+                    "A. Tipe Maar",
+                    "B. Tipe Strato",
+                    "C. Tipe Perisai",
+                    "D. Tipe Kaldera",
+                    "E. Tipe Rekahan"
+                ],
+                correct: 1 // Option B
+            },
+            {
+                question: "3. Gas beracun berupa belerang dioksida ($SO_2$) yang kerap keluar dari kawah aktif gunung berapi digolongkan sebagai ekshalasi berjenis...",
+                options: [
+                    "A. Fumarol",
+                    "B. Geiser",
+                    "C. Solfatar",
+                    "D. Mofet",
+                    "E. Lava Dome"
+                ],
+                correct: 2 // Option C
+            },
+            {
+                question: "4. Gunung berapi di wilayah Indonesia yang tercatat pernah memicu tsunami raksasa global dan kegelapan total akibat letusan dahsyatnya pada tahun 1883 adalah...",
+                options: [
+                    "A. Gunung Tambora",
+                    "B. Gunung Krakatau",
+                    "C. Gunung Toba",
+                    "D. Gunung Merapi",
+                    "E. Gunung Galunggung"
+                ],
+                correct: 1 // Option B
+            },
+            {
+                question: "5. Wilayah nusantara memiliki ratusan gunung api aktif akibat subduksi lempeng tektonik. Jalur persebaran pegunungan ini membentuk sabuk geologis dunia yang dikenal dengan sebutan...",
+                options: [
+                    "A. Patahan San Andreas",
+                    "B. Aliran Sirkum Atlantik",
+                    "C. Cincin Api Pasifik (Ring of Fire)",
+                    "D. Paparan Sunda-Sahul",
+                    "E. Pegunungan Mediterania Tengah"
+                ],
+                correct: 2 // Option C
+            },
+            {
+                question: "6. Salah satu gejala pra-erupsi (sebelum gunung api meletus) yang dapat dijadikan acuan penyelamatan dini masyarakat lereng adalah...",
+                options: [
+                    "A. Meningkatnya debit mata air tawar",
+                    "B. Migrasi fauna gunung berbondong-bondong turun lereng",
+                    "C. Suhu udara di puncak gunung mendadak dingin",
+                    "D. Terjadinya hujan salju vulkanis lokal",
+                    "E. Terjadinya gempa tektonik berkekuatan di atas 8 SR"
+                ],
+                correct: 1 // Option B
+            },
+            {
+                question: "7. Bongkahan batu besar dengan diameter lebih dari 64 mm yang dilontarkan saat letusan gunung api dinamakan...",
+                options: [
+                    "A. Bom vulkanik",
+                    "B. Lapili",
+                    "C. Pasir Vulkanik",
+                    "D. Obsidian",
+                    "E. Lahar Panas"
+                ],
+                correct: 0 // Option A
+            },
+            {
+                question: "8. Seismograf merupakan perangkat mutakhir yang digunakan petugas pos pemantauan gunung api untuk mengamati...",
+                options: [
+                    "A. Kelembapan kawah belerang",
+                    "B. Kandungan gas mofet beracun",
+                    "C. Getaran atau kegempaan mikro akibat aktivitas magma",
+                    "D. Kecepatan angin di puncak kubah lava",
+                    "E. Suhu permukaan kawah utama"
+                ],
+                correct: 2 // Option C
+            },
+            {
+                question: "9. Aliran gas bercampur debu, batuan, dan kerikil bersuhu tinggi yang menuruni lereng dengan kecepatan ekstrem saat letusan dinamakan aliran piroklastik atau istilah lokalnya...",
+                options: [
+                    "A. Lahar Dingin",
+                    "B. Wedhus Gembel (Awan Panas)",
+                    "C. Lava Pijar",
+                    "D. Abu Silika",
+                    "E. Semburan Geiser"
+                ],
+                correct: 1 // Option B
+            },
+            {
+                question: "10. Di balik potensi bencananya, wilayah lereng gunung berapi pasca-erupsi sangat menguntungkan sektor pertanian karena...",
+                options: [
+                    "A. Tanah mengandung logam mulia tak terbatas",
+                    "B. Abu vulkanis mengandun unsur hara esensial menyuburkan tanah",
+                    "C. Tekstur tanah berubah menjadi berlumpur basah selamanya",
+                    "D. Struktur tanah mengeras sehingga mudah dibajak",
+                    "E. Matinya gulma akibat pembakaran lahar dingin"
+                ],
+                correct: 1 // Option B
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = Array(10).fill(null);
+
+        function startQuiz() {
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-player').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            
+            currentQuestionIndex = 0;
+            userAnswers = Array(10).fill(null);
+            
+            showQuestion();
+            updateTempScore();
+        }
+
+        function showQuestion() {
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // Set question text
+            document.getElementById('quiz-current-num').textContent = currentQuestionIndex + 1;
+            document.getElementById('quiz-question-text').innerHTML = currentQuestion.question;
+
+            // Generate options HTML
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach((option, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                
+                const optionBtn = document.createElement('button');
+                optionBtn.type = 'button';
+                optionBtn.className = `w-full text-left p-3 rounded-lg border text-xs font-medium transition-all duration-200 flex items-center justify-between ${
+                    isSelected 
+                        ? 'bg-orange-500/20 border-orange-500 text-white shadow-md' 
+                        : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:bg-slate-900 hover:border-slate-700'
+                }`;
+                
+                optionBtn.innerHTML = `
+                    <span>${option}</span>
+                    <div class="w-5 h-5 rounded-full border flex items-center justify-center ${
+                        isSelected ? 'border-orange-500 bg-orange-500 text-white' : 'border-slate-700'
+                    }">
+                        ${isSelected ? '<i class="fa-solid fa-check text-[10px]"></i>' : ''}
+                    </div>
+                `;
+                
+                optionBtn.onclick = () => selectOption(idx);
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Handle Navigation Buttons
+            document.getElementById('btn-quiz-prev').disabled = currentQuestionIndex === 0;
+            if (currentQuestionIndex === 0) {
+                document.getElementById('btn-quiz-prev').classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                document.getElementById('btn-quiz-prev').classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+
+            // Adjust next button text on the last question
+            const nextBtn = document.getElementById('btn-quiz-next');
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtn.innerHTML = `Selesaikan Evaluasi <i class="fa-solid fa-flag-checkered ml-1"></i>`;
+                nextBtn.classList.remove('bg-orange-600', 'hover:bg-orange-500');
+                nextBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            } else {
+                nextBtn.innerHTML = `Pertanyaan Berikutnya <i class="fa-solid fa-chevron-right ml-1"></i>`;
+                nextBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                nextBtn.classList.add('bg-orange-600', 'hover:bg-orange-500');
+            }
+        }
+
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+            showQuestion();
+            updateTempScore();
+        }
+
+        function updateTempScore() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizData[idx].correct) correctCount++;
+            });
+            document.getElementById('quiz-temp-score').textContent = correctCount * 10;
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-player').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizData[idx].correct) correctCount++;
+            });
+
+            const score = correctCount * 10;
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-correct').textContent = `${correctCount} / 10`;
+
+            const badgeIcon = document.getElementById('result-badge-icon');
+            const title = document.getElementById('result-status-title');
+            const msg = document.getElementById('result-message');
+
+            if (score >= 75) {
+                badgeIcon.className = "inline-flex p-3 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 mb-1";
+                badgeIcon.innerHTML = `<i class="fa-solid fa-circle-check text-4xl"></i>`;
+                title.textContent = "Selamat, Anda Lulus KKM!";
+                msg.textContent = "Kinerja luar biasa! Anda telah menguasai kaidah geoliterasi mitigasi bencana vulkanologi secara optimal.";
+            } else {
+                badgeIcon.className = "inline-flex p-3 rounded-full bg-red-500/10 border border-red-500/20 text-red-500 mb-1";
+                badgeIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-4xl"></i>`;
+                title.textContent = "Perlu Tinjauan Kembali";
+                msg.textContent = "Nilai Anda masih berada di bawah target KKM (75). Pelajari ulang Uraian Materi di tab kiri atau amati ulang visualisasi 3D.";
+            }
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        // Initialize view
+        window.onload = function() {
+            switchTab('beranda');
+        }
+    </script>
+</body>
+</html>
+
+```
